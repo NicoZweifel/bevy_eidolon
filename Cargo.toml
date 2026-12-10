@@ -6,7 +6,7 @@ description = "Generic instanced material for the bevy game engine."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/NicoZweifel/bevy_eidolon"
 
-exclude = ["assets/", ".github/", ".actrc", "release-plz.toml", "renovate.json"]
+exclude = ["assets/", ".github/", ".config/", ".actrc", "Makefile.toml", "release-plz.toml", "renovate.json"]
 
 [dependencies]
 bevy_render = { version = "0.20", default-features = false }
@@ -78,6 +78,13 @@ opt-level = 3
 # Remove expensive debug assertions due to <https://github.com/bevyengine/bevy/issues/14291>
 [profile.dev.package.wgpu-types]
 debug-assertions = false
+
+# Keep test builds fast (don't inherit opt-level = 3 for all dependencies in unit/snapshot tests).
+[profile.test]
+opt-level = 0
+
+[profile.test.package."*"]
+opt-level = 0
 
 [profile.release]
 # Compile the entire crate as one unit.
