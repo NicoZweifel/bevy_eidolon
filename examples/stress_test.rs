@@ -26,7 +26,7 @@ use bevy_utils::default;
 use example::*;
 
 use bevy_camera::visibility::NoAutoAabb;
-use rand::{Rng, rng};
+use rand::{Rng, RngExt, rng};
 use std::sync::Arc;
 
 fn main() -> AppExit {
