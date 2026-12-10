@@ -37,6 +37,9 @@ struct PrepassVertexOutput {
     @location(5) @interpolate(flat) i_batch_id: u32,
     @if(DEFERRED_PREPASS && VERTEX_UVS_A)
     @location(6) uv: vec2<f32>,
+
+    @if(UNCLIPPED_DEPTH_ORTHO_EMULATION)
+    @location(7) unclipped_depth: f32,
 };
 
 @vertex
