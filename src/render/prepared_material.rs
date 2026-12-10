@@ -8,8 +8,11 @@ use bevy_core_pipeline::deferred::Opaque3dDeferred;
 use bevy_core_pipeline::prepass::Opaque3dPrepass;
 use bevy_ecs::system::SystemParamItem;
 use bevy_ecs::system::lifetimeless::SRes;
+use bevy_render::material_bind_groups::FallbackBuffer;
+use bevy_render::render_asset::RenderAssets;
 use bevy_render::render_phase::{DrawFunctionId, DrawFunctions};
-use bevy_render::render_resource::{BindGroup, BindGroupEntry, PipelineCache};
+use bevy_render::render_resource::{BindGroup, PipelineCache};
+use bevy_render::storage::GpuShaderBuffer;
 use bevy_render::{
     render_asset::{PrepareAssetError, RenderAsset},
     render_resource::{AsBindGroup, AsBindGroupError},
@@ -33,6 +36,8 @@ impl<M: InstancedMaterial> RenderAsset for PreparedInstancedMaterial<M> {
         SRes<RenderDevice>,
         SRes<InstancedMaterialPipeline<M>>,
         SRes<PipelineCache>,
+        SRes<FallbackBuffer>,
+        SRes<RenderAssets<GpuShaderBuffer>>,
         <M as AsBindGroup>::Param,
         SRes<DrawFunctions<Opaque3d>>,
         SRes<DrawFunctions<Opaque3dDeferred>>,
@@ -46,6 +51,8 @@ impl<M: InstancedMaterial> RenderAsset for PreparedInstancedMaterial<M> {
             render_device,
             pipeline,
             pipeline_cache,
+            fallback_buffer,
+            shader_buffer_assets,
             material_params,
             draw_opaque_functions,
             draw_deferred_functions,
@@ -53,27 +60,16 @@ impl<M: InstancedMaterial> RenderAsset for PreparedInstancedMaterial<M> {
         ): &mut SystemParamItem<Self::Param>,
         _previous_asset: Option<&Self>,
     ) -> bevy_ecs::error::Result<Self, PrepareAssetError<Self::SourceAsset>> {
-        match source_asset.unprepared_bind_group(
-            &pipeline_cache.get_bind_group_layout(&pipeline.material_layout),
+        match source_asset.as_bind_group(
+            &pipeline.material_layout,
             render_device,
+            pipeline_cache,
+            fallback_buffer,
+            shader_buffer_assets,
             material_params,
-            false,
         ) {
-            Ok(unprepared) => {
-                let entries: Vec<BindGroupEntry> = unprepared
-                    .bindings
-                    .iter()
-                    .map(|(index, resource)| BindGroupEntry {
-                        binding: *index,
-                        resource: resource.get_binding(),
-                    })
-                    .collect();
-
-                let bind_group = render_device.create_bind_group(
-                    Some("instanced_material_user_bind_group"),
-                    &pipeline_cache.get_bind_group_layout(&pipeline.material_layout),
-                    &entries,
-                );
+            Ok(prepared) => {
+                let bind_group = prepared.bind_group;
 
                 let draw_opaque = draw_opaque_functions
                     .read()

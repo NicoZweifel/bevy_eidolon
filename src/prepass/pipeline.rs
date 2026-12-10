@@ -59,7 +59,7 @@ impl<M: InstancedMaterial> FromWorld for InstancedPrepassPipeline<M> {
         let common_layout = forward_pipeline.common_layout.clone();
         let material_layout = forward_pipeline.material_layout.clone();
 
-        let prepass_shader = M::prepass_shader().resolve(asset_server, "prepass/prepass.wgsl");
+        let prepass_shader = M::prepass_shader().resolve(asset_server, "prepass/prepass.wesl");
 
         InstancedPrepassPipeline {
             view_layout_motion_vectors,
@@ -202,6 +202,7 @@ where
                 shader: self.prepass_shader.clone(),
                 entry_point: Some("vertex".into()),
                 shader_defs: shader_defs.clone(),
+                constants: Vec::new(),
                 buffers: vec![vertex_buffer_layout],
             },
             fragment: if targets.is_empty() {
@@ -211,6 +212,7 @@ where
                     shader: self.prepass_shader.clone(),
                     shader_defs: shader_defs.clone(),
                     entry_point: Some("fragment".into()),
+                    constants: Vec::new(),
                     targets,
                 })
             },

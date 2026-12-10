@@ -1,12 +1,12 @@
-#import bevy_pbr::mesh_view_bindings::view
+import bevy_pbr::render::mesh_view_bindings::view;
 
-#import bevy_pbr::pbr_types
-#import bevy_pbr::pbr_functions
-#import bevy_pbr::mesh_types::MESH_FLAGS_SHADOW_RECEIVER_BIT
+import bevy_pbr::render::pbr_types;
+import bevy_pbr::render::pbr_functions;
+import bevy_pbr::render::mesh_types::MESH_FLAGS_SHADOW_RECEIVER_BIT;
 
-#import bevy_eidolon::render::utils
-#import bevy_eidolon::render::bindings::instance_uniforms
-#import bevy_eidolon::render::io_types::{VertexOutput, Vertex}
+import bevy_eidolon::render::utils;
+import bevy_eidolon::render::bindings::instance_uniforms;
+import bevy_eidolon::render::io_types::{VertexOutput, Vertex};
 
 struct CustomMaterialUniform {
     color: vec4<f32>,
@@ -59,4 +59,3 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
 
     return output_color;
 }
-

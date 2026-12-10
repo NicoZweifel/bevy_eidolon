@@ -6,6 +6,7 @@ use bevy_math::Vec4;
 use bevy_mesh::MeshVertexBufferLayoutRef;
 use bevy_reflect::TypePath;
 use bevy_render::{
+    RenderApp,
     extract_component::ExtractComponent,
     render_resource::{
         AsBindGroup, PolygonMode, RenderPipelineDescriptor, ShaderType,
@@ -171,11 +172,11 @@ pub struct InstancedMeshMaterial<M>(pub Handle<M>)
 where
     M: InstancedMaterial;
 
-impl<M: InstancedMaterial> SyncComponent for InstancedMeshMaterial<M> {
+impl<M: InstancedMaterial> SyncComponent<RenderApp> for InstancedMeshMaterial<M> {
     type Target = Self;
 }
 
-impl<M: InstancedMaterial> ExtractComponent for InstancedMeshMaterial<M> {
+impl<M: InstancedMaterial> ExtractComponent<RenderApp> for InstancedMeshMaterial<M> {
     type QueryData = &'static InstancedMeshMaterial<M>;
     type QueryFilter = ();
     type Out = Self;

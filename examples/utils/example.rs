@@ -2,6 +2,7 @@
 mod camera_controller;
 
 use bevy::dev_tools::fps_overlay::FpsOverlayPlugin;
+use bevy::dev_tools::render_debug::{RenderDebugMode, RenderDebugOverlay};
 use bevy::diagnostic::*;
 use bevy::light::light_consts::lux::FULL_DAYLIGHT;
 use bevy::light::{DirectionalLightShadowMap, ShadowFilteringMethod};
@@ -19,7 +20,6 @@ use bevy_inspector_egui::bevy_egui::EguiPlugin;
 use bevy_inspector_egui::quick::WorldInspectorPlugin;
 use bevy_render::RenderPlugin;
 use bevy_render::settings::{RenderCreation, WgpuLimits, WgpuSettings};
-use bevy_show_prepass::{ShowPrepass, ShowPrepassPlugin};
 use camera_controller::*;
 
 #[derive(Resource, Default, PartialEq, Reflect)]
@@ -54,7 +54,6 @@ impl Plugin for ExamplePlugin {
                 EntityCountDiagnosticsPlugin::default(),
                 SystemInformationDiagnosticsPlugin,
                 FpsOverlayPlugin::default(),
-                ShowPrepassPlugin,
             ))
             .add_plugins((
                 EguiPlugin::default(),
@@ -108,13 +107,21 @@ fn choose_show_prepass_mode(
     camera: Single<Entity, With<Camera3d>>,
     keyboard: Res<ButtonInput<KeyCode>>,
 ) {
-    if keyboard.just_pressed(KeyCode::Digit1) {
-        commands.entity(*camera).remove::<ShowPrepass>();
-    } else if keyboard.just_pressed(KeyCode::Digit2) {
-        commands.entity(*camera).insert(ShowPrepass::Depth);
+    let mode = if keyboard.just_pressed(KeyCode::Digit2) {
+        RenderDebugMode::Depth
     } else if keyboard.just_pressed(KeyCode::Digit3) {
-        commands.entity(*camera).insert(ShowPrepass::Normals);
+        RenderDebugMode::Normal
     } else if keyboard.just_pressed(KeyCode::Digit4) {
-        commands.entity(*camera).insert(ShowPrepass::MotionVectors);
-    }
+        RenderDebugMode::MotionVectors
+    } else {
+        if keyboard.just_pressed(KeyCode::Digit1) {
+            commands.entity(*camera).remove::<RenderDebugOverlay>();
+        }
+        return;
+    };
+    commands.entity(*camera).insert(RenderDebugOverlay {
+        enabled: true,
+        mode,
+        ..default()
+    });
 }

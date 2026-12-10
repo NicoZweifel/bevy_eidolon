@@ -1,5 +1,3 @@
-#define_import_path bevy_eidolon::render::types
-
 struct MaterialUniforms {
     debug_color: vec4<f32>
 };
@@ -12,4 +10,3 @@ struct InstanceUniforms {
     aabb_center: vec4<f32>,
     aabb_half_extents: vec4<f32>,
 };
-

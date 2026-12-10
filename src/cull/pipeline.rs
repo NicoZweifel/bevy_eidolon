@@ -60,7 +60,7 @@ impl<M: InstancedMaterial> FromWorld for InstancedComputePipeline<M> {
             ),
         );
 
-        let shader = M::cull_shader().resolve(asset_server, "cull/compute.wgsl");
+        let shader = M::cull_shader().resolve(asset_server, "cull/compute.wesl");
 
         InstancedComputePipeline {
             compute_layout,
