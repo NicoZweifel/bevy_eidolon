@@ -43,7 +43,7 @@ bevy = { version = "0.19", features = [
     "basis-universal",
     "bevy_dev_tools",
 ] }
-rand = "0.9.2"
+rand = "0.10.0"
 bevy-inspector-egui = { git = "https://github.com/jakobhellermann/bevy-inspector-egui" }
 
 # Set max log levels. This helps avoid unwanted low-severity log spam, which can affect performance.
