@@ -1,4 +1,5 @@
-#define_import_path bevy_eidolon::render::utils
+@if(VISIBILITY_RANGE_DITHER)
+import bevy_pbr::render::mesh_view_bindings::view;
 
 fn calc_instance_world_matrix(
     i_pos_scale: vec4<f32>,
@@ -21,11 +22,8 @@ fn calc_instance_world_matrix(
     return parent_transform * instance_local;
 }
 
-#ifdef VISIBILITY_RANGE_DITHER
-
-#import bevy_pbr::mesh_view_bindings::view
-
 // taken/adapted from https://github.com/bevyengine/bevy/blob/main/crates/bevy_pbr/src/render/mesh_functions.wgsl
+@if(VISIBILITY_RANGE_DITHER)
 fn get_visibility_range_dither_level(lod_range: vec4<f32>, world_position: vec4<f32>) -> i32 {
     let camera_distance = length(view.world_position.xyz - world_position.xyz);
 
@@ -40,4 +38,3 @@ fn get_visibility_range_dither_level(lod_range: vec4<f32>, world_position: vec4<
     let level = i32(round((camera_distance - bounds.x) / (bounds.y - bounds.x) * 16.));
     return offset + clamp(level, 0, 16);
 }
-#endif

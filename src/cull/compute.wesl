@@ -1,5 +1,4 @@
-#import bevy_pbr::utils::rand_f
-#import bevy_eidolon::cull::bindings::{source_buffer, instance_buffer, indirect_args, batch_offsets, instance_uniforms, camera}
+import package::cull::bindings::{source_buffer, instance_buffer, indirect_args, batch_offsets, instance_uniforms, camera};
 
 @compute @workgroup_size(64)
 fn main(@builtin(global_invocation_id) global_id: vec3<u32>) {

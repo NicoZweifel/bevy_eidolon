@@ -50,7 +50,7 @@ impl From<&LitMaterial> for LitMaterialUniform {
 
 impl InstancedMaterial for LitMaterial {
     fn fragment_shader() -> ShaderRef {
-        "shaders/lit_material.wgsl".into()
+        "shaders/lit_material.wesl".into()
     }
 }
 

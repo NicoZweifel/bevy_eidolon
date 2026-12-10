@@ -1,15 +1,17 @@
-#import bevy_pbr::prepass_bindings
+import bevy_pbr::prepass::bindings::previous_view_uniforms;
+import bevy_pbr::render::mesh_view_bindings::view;
+import bevy_render::globals::Globals;
 
-#import bevy_pbr::mesh_view_bindings::view
-#import bevy_render::view::View
-#import bevy_render::{
-    globals::Globals,
-}
+import bevy_eidolon::render::bindings::instance_uniforms;
+import bevy_eidolon::render::utils;
+import bevy_eidolon::render::io_types::Vertex;
+import bevy_eidolon::render::constants::TAU;
 
-#import bevy_eidolon::render::bindings::instance_uniforms
-#import bevy_eidolon::render::utils
-#import bevy_eidolon::render::io_types::Vertex
-#import bevy_eidolon::render::constants::TAU
+@if(PREPASS_FRAGMENT)
+import bevy_pbr::prepass::io::FragmentOutput;
+
+@if(PREPASS_FRAGMENT && VISIBILITY_RANGE_DITHER)
+import bevy_pbr::render::pbr_functions::visibility_range_dither;
 
 struct CustomMaterialUniform {
     color: vec4<f32>,
@@ -26,16 +28,13 @@ struct PrepassVertexOutput {
     @location(0) world_position: vec4<f32>,
     @location(1) previous_world_position: vec4<f32>,
 
-#ifdef NORMAL_PREPASS
+    @if(NORMAL_PREPASS)
     @location(2) world_normal: vec3<f32>,
-    #ifdef VERTEX_TANGENTS
+    @if(NORMAL_PREPASS && VERTEX_TANGENTS)
     @location(3) world_tangent: vec4<f32>,
-    #endif
-#endif
 
-#ifdef VISIBILITY_RANGE_DITHER
+    @if(VISIBILITY_RANGE_DITHER)
     @location(4) @interpolate(flat) visibility_range_dither: i32,
-#endif
 };
 
 @vertex
@@ -77,62 +76,45 @@ fn vertex(vertex: Vertex) -> PrepassVertexOutput {
 
     out.clip_position = view.clip_from_world * world_position;
 
-#ifdef NORMAL_PREPASS
-    #ifdef VERTEX_NORMALS
-        out.world_normal = normalize((final_matrix * vec4<f32>(vertex.normal, 0.0)).xyz);
-    #else
-        out.world_normal = vec3<f32>(0.0, 1.0, 0.0);
-    #endif
-    #ifdef VERTEX_TANGENTS
-        out.world_tangent = vec4<f32>(
-            normalize((final_matrix * vec4<f32>(vertex.tangent.xyz, 0.0)).xyz),
-            vertex.tangent.w
-        );
-    #endif
-#endif
+    @if(NORMAL_PREPASS && VERTEX_NORMALS)
+    out.world_normal = normalize((final_matrix * vec4<f32>(vertex.normal, 0.0)).xyz);
+    @elif(NORMAL_PREPASS)
+    out.world_normal = vec3<f32>(0.0, 1.0, 0.0);
 
-#ifdef VISIBILITY_RANGE_DITHER
+    @if(NORMAL_PREPASS && VERTEX_TANGENTS)
+    out.world_tangent = vec4<f32>(
+        normalize((final_matrix * vec4<f32>(vertex.tangent.xyz, 0.0)).xyz),
+        vertex.tangent.w
+    );
+
+    @if(VISIBILITY_RANGE_DITHER)
     out.visibility_range_dither = utils::get_visibility_range_dither_level(
         batch.visibility_range,
         final_matrix[3]
     );
-#endif
 
     return out;
 }
 
-#ifdef PREPASS_FRAGMENT
-
-#import bevy_pbr::prepass_io::FragmentOutput
-
+@if(PREPASS_FRAGMENT)
 @fragment
 fn fragment(in: PrepassVertexOutput) -> FragmentOutput {
     var out: FragmentOutput;
 
-#ifdef VISIBILITY_RANGE_DITHER
-    bevy_pbr::pbr_functions::visibility_range_dither(
-        in.clip_position,
-        in.visibility_range_dither
-    );
-#endif
+    @if(VISIBILITY_RANGE_DITHER)
+    visibility_range_dither(in.clip_position, in.visibility_range_dither);
 
-#ifdef NORMAL_PREPASS
+    @if(NORMAL_PREPASS)
     out.normal = vec4(in.world_normal * 0.5 + vec3(0.5), 1.0);
-#endif
 
-#ifdef UNCLIPPED_DEPTH_ORTHO_EMULATION
-    out.frag_depth = in.unclipped_depth;
-#endif // UNCLIPPED_DEPTH_ORTHO_EMULATION
+    @if(MOTION_VECTOR_PREPASS) {
+        let clip_position_t = view.unjittered_clip_from_world * in.world_position;
+        let clip_position = clip_position_t.xy / clip_position_t.w;
+        let previous_clip_position_t = previous_view_uniforms.clip_from_world * in.previous_world_position;
+        let previous_clip_position = previous_clip_position_t.xy / previous_clip_position_t.w;
 
-#ifdef MOTION_VECTOR_PREPASS
-    let clip_position_t = view.unjittered_clip_from_world * in.world_position;
-    let clip_position = clip_position_t.xy / clip_position_t.w;
-    let previous_clip_position_t = prepass_bindings::previous_view_uniforms.clip_from_world * in.previous_world_position;
-    let previous_clip_position = previous_clip_position_t.xy / previous_clip_position_t.w;
-
-    out.motion_vector = (clip_position - previous_clip_position) * vec2(0.5, -0.5);
-#endif // MOTION_VECTOR_PREPASS
+        out.motion_vector = (clip_position - previous_clip_position) * vec2(0.5, -0.5);
+    }
 
     return out;
 }
-#endif // PREPASS_FRAGMENT

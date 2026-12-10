@@ -1,9 +1,8 @@
-#import bevy_pbr::mesh_view_bindings::view
+import bevy_pbr::render::mesh_view_bindings::view;
 
-#import bevy_eidolon::render::bindings::{material, instance_uniforms}
-#import bevy_eidolon::render::utils
-#import bevy_eidolon::render::io_types::{VertexOutput, Vertex}
-
+import package::render::bindings::{material, instance_uniforms};
+import package::render::utils;
+import package::render::io_types::{VertexOutput, Vertex};
 
 @vertex
 fn vertex(vertex: Vertex) -> VertexOutput {
@@ -23,38 +22,32 @@ fn vertex(vertex: Vertex) -> VertexOutput {
     out.world_position = world_position;
     out.clip_position = view.clip_from_world * world_position;
 
-#ifdef VERTEX_NORMALS
+    @if(VERTEX_NORMALS)
     out.world_normal = normalize((final_matrix * vec4<f32>(vertex.normal, 0.0)).xyz);
-#else
+    @else
     out.world_normal = vec3<f32>(0.0, 1.0, 0.0);
-#endif
 
-#ifdef VERTEX_TANGENTS
-    out.world_tangent = vec4<f32>(
-        normalize((final_matrix * vec4<f32>(vertex.tangent.xyz, 0.0)).xyz),
-        vertex.tangent.w
-    );
-#else
-    out.world_tangent = vec4<f32>(1.0, 0.0, 0.0, 1.0);
-#endif
+    @if(VERTEX_TANGENTS) {
+        out.world_tangent = vec4<f32>(
+            normalize((final_matrix * vec4<f32>(vertex.tangent.xyz, 0.0)).xyz),
+            vertex.tangent.w
+        );
+    } @else {
+        out.world_tangent = vec4<f32>(1.0, 0.0, 0.0, 1.0);
+    }
 
-#ifdef VERTEX_UVS_A
+    @if(VERTEX_UVS_A)
     out.uv = vertex.uv;
-#else
+    @else
     out.uv = vec2<f32>(0.0);
-#endif
 
-#ifdef VISIBILITY_RANGE_DITHER
+    @if(VISIBILITY_RANGE_DITHER)
     out.visibility_range_dither = utils::get_visibility_range_dither_level(
         batch.visibility_range,
         final_matrix[3]
     );
-#endif
 
     out.i_batch_id = vertex.i_batch_id;
 
     return out;
 }
-
-
-

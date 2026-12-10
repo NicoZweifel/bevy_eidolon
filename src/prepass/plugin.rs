@@ -30,7 +30,7 @@ where
     M: InstancedMaterial,
 {
     fn build(&self, app: &mut App) {
-        embedded_asset!(app, "prepass.wgsl");
+        embedded_asset!(app, "prepass.wesl");
 
         let render_app = app.sub_app_mut(RenderApp);
         render_app

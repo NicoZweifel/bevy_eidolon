@@ -1,5 +1,3 @@
-#define_import_path bevy_eidolon::cull::types
-
 struct InstanceData {
     pos_and_scale: vec4<f32>,
     rotation: f32,

@@ -5,6 +5,7 @@ use bevy_math::{Mat4, Vec3, Vec4};
 use bevy_reflect::Reflect;
 use bevy_reflect::std_traits::ReflectDefault;
 use bevy_render::{
+    RenderApp,
     extract_component::ExtractComponent,
     render_resource::{BindGroup, Buffer},
     sync_component::SyncComponent,
@@ -25,6 +26,7 @@ use std::sync::Arc;
 
 /// Marker component to opt in to GPU-driven culling/preparation.
 #[derive(Component, Clone, Copy, Debug, Default, ExtractComponent, Reflect)]
+#[extract_app(RenderApp)]
 #[reflect(Component, Clone, Debug, Default)]
 pub struct GpuCullCompute;
 
@@ -85,11 +87,11 @@ impl fmt::Debug for InstanceMaterialData {
     }
 }
 
-impl SyncComponent for InstanceMaterialData {
+impl SyncComponent<RenderApp> for InstanceMaterialData {
     type Target = (Self, GlobalTransform, Aabb);
 }
 
-impl ExtractComponent for InstanceMaterialData {
+impl ExtractComponent<RenderApp> for InstanceMaterialData {
     type QueryData = (&'static Self, &'static GlobalTransform, &'static Aabb);
     type QueryFilter = Or<(Changed<Self>, Changed<GlobalTransform>, Changed<Aabb>)>;
     type Out = (Self, GlobalTransform, Aabb);
@@ -104,6 +106,7 @@ impl ExtractComponent for InstanceMaterialData {
 #[derive(
     Component, Deref, DerefMut, Default, Clone, Copy, Reflect, Debug, From, Into, ExtractComponent,
 )]
+#[extract_app(RenderApp)]
 #[reflect(Component, Clone, Debug)]
 pub struct InstanceHistory(pub Mat4);
 
@@ -168,11 +171,11 @@ pub struct InstancedComputeBindGroup(pub BindGroup);
 #[derive(Component, Clone, Deref, DerefMut)]
 pub struct MaterialBindGroupData<M: InstancedMaterial>(pub M::Data);
 
-impl<M: InstancedMaterial> SyncComponent for MaterialBindGroupData<M> {
+impl<M: InstancedMaterial> SyncComponent<RenderApp> for MaterialBindGroupData<M> {
     type Target = Self;
 }
 
-impl<M> ExtractComponent for MaterialBindGroupData<M>
+impl<M> ExtractComponent<RenderApp> for MaterialBindGroupData<M>
 where
     M: InstancedMaterial,
     M::Data: PartialEq + Eq + Hash + Clone + Send + Sync + 'static,
