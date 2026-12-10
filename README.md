@@ -3,7 +3,7 @@
 [![Crates.io](https://img.shields.io/crates/v/bevy_eidolon.svg)](https://crates.io/crates/bevy_eidolon)
 [![Downloads](https://img.shields.io/crates/d/bevy_eidolon.svg)](https://crates.io/crates/bevy_eidolon)
 [![Docs](https://docs.rs/bevy_eidolon/badge.svg)](https://docs.rs/bevy_eidolon/)
-[![CI](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yaml)
+[![CI](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yml)
 
 > *"Reality is illusion"*
 
@@ -32,6 +32,10 @@ The standard implementation only supports simple colors and basic features.
 However, there is an example on how to use the standard PBR lighting, and I don't mind adding specific examples if the API is a bit more mature.
 
 I want to focus on composability and declarativity to make it as simple as possible to write new features as custom materials.
+
+## Contributing
+
+Pull requests and commits follow [Conventional Commits](https://www.conventionalcommits.org/) (enforced in CI and used by [`release-plz`](https://release-plz.dev/) for automatic versioning and changelog generation).
 
 ## License
 

@@ -3,7 +3,7 @@
 //! [![Crates.io](https://img.shields.io/crates/v/bevy_eidolon.svg)](https://crates.io/crates/bevy_eidolon)
 //! [![Downloads](https://img.shields.io/crates/d/bevy_eidolon.svg)](https://crates.io/crates/bevy_eidolon)
 //! [![Docs](https://docs.rs/bevy_eidolon/badge.svg)](https://docs.rs/bevy_eidolon/)
-//! [![CI](https://github.com/bevyengine/bevy/workflows/CI/badge.svg)](https://github.com/NicoZweifel/bevy_eidolon/actions)
+//! [![CI](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yml)
 //!
 //! > *"Reality is illusion"*
 //!
@@ -51,6 +51,8 @@
 //!   the standard pipeline. Might also be replaced by something else in the future.
 //! - This is work in progress, I am open to discussions about the API (cover some shapes,
 //!   simple cases), for now it's just a proof of concept.
+
+#![recursion_limit = "256"]
 
 pub mod material;
 

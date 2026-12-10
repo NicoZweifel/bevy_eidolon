@@ -4,9 +4,9 @@ version = "0.5.0"
 edition = "2024"
 description = "Generic instanced material for the bevy game engine."
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/NicoZweifel/bevy_feronia"
+repository = "https://github.com/NicoZweifel/bevy_eidolon"
 
-exclude = ["assets/", ".github/"]
+exclude = ["assets/", ".github/", ".actrc", "release-plz.toml", "renovate.json"]
 
 [dependencies]
 bevy_render = { version = "0.19", default-features = false }
