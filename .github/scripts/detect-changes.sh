@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-RUST_PATH_REGEX='(\.(rs|wgsl)$|(^|/)Cargo\.(toml|lock)$|^\.github/workflows/ci\.yml$|^\.github/scripts/(detect-changes|check-ci-results)\.sh$|^\.cargo/|^(rust-toolchain|rustfmt|clippy)\.toml$)'
+RUST_PATH_REGEX='(\.(rs|wgsl|wesl)$|(^|/)Cargo\.(toml|lock)$|^\.github/workflows/ci\.yml$|^\.github/scripts/(detect-changes|check-ci-results|install-deps)\.sh$|^\.cargo/|^\.config/nextest\.toml$|^Makefile\.toml$|^(rust-toolchain|rustfmt|clippy)\.toml$)'
 
 has_rust_changes() {
   local changed="${1:-}"
@@ -73,6 +73,7 @@ run_self_test() {
   assert_match "src/lib.rs" "root Rust file"
   assert_match "src/cull/pipeline.rs" "module Rust file"
   assert_match "src/cull/compute.wgsl" "embedded WGSL shader"
+  assert_match "src/cull/compute.wesl" "embedded WESL shader"
   assert_match "assets/shaders/custom_material.wgsl" "example WGSL shader"
   assert_match "examples/stress_test.rs" "example Rust file"
   assert_match "Cargo.toml" "root Cargo.toml"
@@ -80,7 +81,10 @@ run_self_test() {
   assert_match ".github/workflows/ci.yml" "ci.yml workflow"
   assert_match ".github/scripts/detect-changes.sh" "detect-changes.sh script"
   assert_match ".github/scripts/check-ci-results.sh" "check-ci-results.sh script"
+  assert_match ".github/scripts/install-deps.sh" "install-deps.sh script"
   assert_match ".cargo/config_fast_builds.toml" ".cargo config"
+  assert_match ".config/nextest.toml" "nextest.toml config"
+  assert_match "Makefile.toml" "Makefile.toml"
   assert_match "rust-toolchain.toml" "rust-toolchain.toml"
   assert_match "rustfmt.toml" "rustfmt.toml"
   assert_match "clippy.toml" "clippy.toml"

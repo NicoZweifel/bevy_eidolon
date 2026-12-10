@@ -20,10 +20,10 @@ pub struct GpuComputeCullCorePlugin;
 
 impl Plugin for GpuComputeCullCorePlugin {
     fn build(&self, app: &mut App) {
-        load_shader_library!(app, "types.wgsl");
-        load_shader_library!(app, "bindings.wgsl");
+        load_shader_library!(app, "types.wesl");
+        load_shader_library!(app, "bindings.wesl");
 
-        embedded_asset!(app, "compute.wgsl");
+        embedded_asset!(app, "compute.wesl");
 
         app.add_plugins((ExtractComponentPlugin::<GpuCullCompute>::default(),));
     }

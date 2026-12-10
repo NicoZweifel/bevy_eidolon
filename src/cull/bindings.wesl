@@ -1,6 +1,4 @@
-#define_import_path bevy_eidolon::cull::bindings
-
-#import bevy_eidolon::cull::types::{InstanceData, InstanceUniforms, DrawIndexedIndirectArgs, LodCullData, CameraCullData, BatchMetadata}
+import package::cull::types::{InstanceData, InstanceUniforms, DrawIndexedIndirectArgs, CameraCullData, BatchMetadata};
 
 @group(0) @binding(0) var<storage, read> source_buffer: array<InstanceData>;
 @group(0) @binding(1) var<storage, read_write> instance_buffer: array<InstanceData>;

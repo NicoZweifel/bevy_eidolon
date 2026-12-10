@@ -100,8 +100,8 @@ pub fn init_instanced_material_pipeline<M: InstancedMaterial>(
         ),
     );
 
-    let vertex_shader = M::vertex_shader().resolve(&asset_server, "render/mesh.wgsl");
-    let fragment_shader = M::fragment_shader().resolve(&asset_server, "render/shading.wgsl");
+    let vertex_shader = M::vertex_shader().resolve(&asset_server, "render/mesh.wesl");
+    let fragment_shader = M::fragment_shader().resolve(&asset_server, "render/shading.wesl");
 
     commands.insert_resource(InstancedMaterialPipeline::<M> {
         vertex_shader,

@@ -1,10 +1,9 @@
-#import bevy_pbr::mesh_view_bindings::view
-#import bevy_pbr::mesh_view_bindings::globals
+import bevy_pbr::render::mesh_view_bindings::{view, globals};
 
-#import bevy_eidolon::render::utils
-#import bevy_eidolon::render::bindings::instance_uniforms
-#import bevy_eidolon::render::io_types::{VertexOutput, Vertex}
-#import bevy_eidolon::render::constants::TAU
+import bevy_eidolon::render::utils;
+import bevy_eidolon::render::bindings::instance_uniforms;
+import bevy_eidolon::render::io_types::{VertexOutput, Vertex};
+import bevy_eidolon::render::constants::TAU;
 
 
 struct CustomMaterialUniform {
@@ -50,10 +49,9 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
     let tex_color = textureSample(base_color_texture, base_color_sampler, in.uv);
     let batch = instance_uniforms[in.i_batch_id];
 
-#ifdef IS_RED
-    return vec4(1., 0., 0., 0.);
-#endif
+    @if(IS_RED) {
+        return vec4(1., 0., 0., 0.);
+    }
 
     return material.color * tex_color * batch.color;
 }
-

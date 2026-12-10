@@ -78,15 +78,15 @@ impl From<&CustomMaterial> for CustomMaterialUniform {
 
 impl InstancedMaterial for CustomMaterial {
     fn vertex_shader() -> ShaderRef {
-        "shaders/custom_material.wgsl".into()
+        "shaders/custom_material.wesl".into()
     }
 
     fn fragment_shader() -> ShaderRef {
-        "shaders/custom_material.wgsl".into()
+        "shaders/custom_material.wesl".into()
     }
 
     fn prepass_shader() -> ShaderRef {
-        "shaders/custom_material_prepass.wgsl".into()
+        "shaders/custom_material_prepass.wesl".into()
     }
 
     fn specialize(
