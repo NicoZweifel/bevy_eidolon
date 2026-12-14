@@ -37,6 +37,26 @@ I want to focus on composability and declarativity to make it as simple as possi
 
 Pull requests and commits follow [Conventional Commits](https://www.conventionalcommits.org/) (enforced in CI and used by [`release-plz`](https://release-plz.dev/) for automatic versioning and changelog generation).
 
+### Development
+
+Local CI and visual snapshot tasks are managed with [`cargo-make`](https://github.com/sagiegurari/cargo-make) and [`cargo-nextest`](https://nexte.st/) (see [`Makefile.toml`](./Makefile.toml)):
+
+```sh
+cargo install cargo-make cargo-nextest
+```
+
+| Command | Description |
+|---------|-------------|
+| `cargo make ci` | Run the local CI suite (`fmt-check`, `lint`, `docs`, `examples`, `test`) |
+| `cargo make fmt` | Format all Rust files |
+| `cargo make fmt-check` | Check Rust formatting |
+| `cargo make lint` | Run Clippy (`-D warnings`) |
+| `cargo make docs` | Build crate documentation |
+| `cargo make examples` | Check all examples |
+| `cargo make test` | Run unit tests with `cargo-nextest` |
+| `cargo make snapshots` | Run headless GPU visual snapshot tests (`nv-flip`; diffs saved to `target/snapshot-diffs/`) |
+| `cargo make snapshots-update` | Regenerate golden snapshot baselines in `tests/snapshots/` |
+
 ## License
 
 Dual-licensed:
