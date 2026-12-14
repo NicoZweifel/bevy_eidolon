@@ -180,9 +180,8 @@ jobs:
 
       - name: Run visual snapshot tests
         env:
-          VK_DRIVER_FILES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
-          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
           WGPU_BACKEND: vulkan
+          WGPU_FORCE_FALLBACK_ADAPTER: "1"
         run: cargo make snapshots --profile ci
 
       - name: Upload snapshot diffs on failure
