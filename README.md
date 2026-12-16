@@ -1,11 +1,12 @@
 # 👾 bevy_eidolon
+
 [![License](https://img.shields.io/badge/license-MIT%2FApache-blue.svg)](https://github.com/NicoZweifel/bevy_eidolon?tab=readme-ov-file#license)
 [![Crates.io](https://img.shields.io/crates/v/bevy_eidolon.svg)](https://crates.io/crates/bevy_eidolon)
 [![Downloads](https://img.shields.io/crates/d/bevy_eidolon.svg)](https://crates.io/crates/bevy_eidolon)
 [![Docs](https://docs.rs/bevy_eidolon/badge.svg)](https://docs.rs/bevy_eidolon/)
 [![CI](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NicoZweifel/bevy_eidolon/actions/workflows/ci.yml)
 
-> *"Reality is illusion"*
+> _"Reality is illusion"_
 
 This is a generic instanced material, mostly for grass, foliage assemblies but could be used for
 fur or particles and as a high-performance replacement for gizmos when writing debugging tools in the future.
@@ -39,23 +40,23 @@ Pull requests and commits follow [Conventional Commits](https://www.conventional
 
 ### Development
 
-Local CI and visual snapshot tasks are managed with [`cargo-make`](https://github.com/sagiegurari/cargo-make) and [`cargo-nextest`](https://nexte.st/) (see [`Makefile.toml`](./Makefile.toml)):
+Local CI and visual snapshot tasks are managed with [`cargo-make`](https://github.com/sagiegurari/cargo-make), [`cargo-nextest`](https://nexte.st/), and [`dprint`](https://dprint.dev/) (see [`Makefile.toml`](./Makefile.toml)):
 
 ```sh
-cargo install cargo-make cargo-nextest
+cargo install cargo-make cargo-nextest dprint
 ```
 
-| Command | Description |
-|---------|-------------|
-| `cargo make ci` | Run the local CI suite (`fmt-check`, `lint`, `docs`, `examples`, `test`) |
-| `cargo make fmt` | Format all Rust files |
-| `cargo make fmt-check` | Check Rust formatting |
-| `cargo make lint` | Run Clippy (`-D warnings`) |
-| `cargo make docs` | Build crate documentation |
-| `cargo make examples` | Check all examples |
-| `cargo make test` | Run unit tests with `cargo-nextest` |
-| `cargo make snapshots` | Run headless GPU visual snapshot tests (`nv-flip`; diffs saved to `target/snapshot-diffs/`) |
-| `cargo make snapshots-update` | Regenerate golden snapshot baselines in `tests/snapshots/` |
+| Command                       | Description                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `cargo make ci`               | Run the local CI suite (`fmt-check`, `lint`, `docs`, `examples`, `test`)                    |
+| `cargo make fmt`              | Format Rust, JSON, TOML, YAML, and Markdown files                                           |
+| `cargo make fmt-check`        | Check formatting for all supported files                                                    |
+| `cargo make lint`             | Run Clippy (`-D warnings`)                                                                  |
+| `cargo make docs`             | Build crate documentation                                                                   |
+| `cargo make examples`         | Check all examples                                                                          |
+| `cargo make test`             | Run unit tests with `cargo-nextest`                                                         |
+| `cargo make snapshots`        | Run headless GPU visual snapshot tests (`nv-flip`; diffs saved to `target/snapshot-diffs/`) |
+| `cargo make snapshots-update` | Regenerate golden snapshot baselines in `tests/snapshots/`                                  |
 
 ## License
 
@@ -65,15 +66,15 @@ Dual-licensed:
 - Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or [http://www.apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0))
 
 ## Compatibility
-| bevy        | bevy_eidolon |
-|-------------|--------------|
-| 0.20        | 0.6+         |
-| 0.19        | 0.5+         |
-| 0.18        | 0.3+         |
-| 0.17        | 0.1          |
+
+| bevy | bevy_eidolon |
+| ---- | ------------ |
+| 0.20 | 0.6+         |
+| 0.19 | 0.5+         |
+| 0.18 | 0.3+         |
+| 0.17 | 0.1          |
 
 ## Notes
 
 - Uses a custom pipeline for the `VisibilityRange` because of conflicting indices with the standard pipeline. Might also be replaced by something else in the future.
 - This is work in progress, I am open to discussions about the API (cover some shapes, simple cases), for now it's just a proof of concept.
-

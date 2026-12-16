@@ -2,63 +2,59 @@
 name = "bevy_eidolon"
 version = "0.6.0"
 edition = "2024"
-description = "Generic instanced material for the bevy game engine."
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/NicoZweifel/bevy_eidolon"
+description = "Generic instanced material for the bevy game engine."
 
-exclude = ["assets/", ".github/", ".config/", ".actrc", "Makefile.toml", "release-plz.toml", "renovate.json", "tests/snapshots/"]
+exclude = [
+  "assets/",
+  ".github/",
+  ".config/",
+  ".actrc",
+  "dprint.json",
+  "Makefile.toml",
+  "release-plz.toml",
+  "renovate.json",
+  "tests/snapshots/",
+]
 
 [dependencies]
-bevy_render = { version = "0.20", default-features = false }
-bevy_extract = { version = "0.20", default-features = false }
-bevy_derive = { version = "0.20", default-features = false }
-bevy_ecs = { version = "0.20", default-features = false }
-bevy_math = { version = "0.20", default-features = false }
-bevy_reflect = { version = "0.20", default-features = false }
-bevy_utils = { version = "0.20", default-features = false }
-bevy_color = { version = "0.20", default-features = false }
+bevy_app = { version = "0.20", default-features = false }
 bevy_asset = { version = "0.20", default-features = false }
 bevy_camera = { version = "0.20", default-features = false }
-bevy_pbr = { version = "0.20", default-features = false }
+bevy_color = { version = "0.20", default-features = false }
 bevy_core_pipeline = { version = "0.20", default-features = false }
-bevy_app = { version = "0.20", default-features = false }
+bevy_derive = { version = "0.20", default-features = false }
+bevy_ecs = { version = "0.20", default-features = false }
+bevy_extract = { version = "0.20", default-features = false }
+bevy_light = { version = "0.20", default-features = false }
+bevy_math = { version = "0.20", default-features = false }
 bevy_mesh = { version = "0.20", default-features = false }
+bevy_pbr = { version = "0.20", default-features = false }
+bevy_platform = { version = "0.20", default-features = false }
+bevy_reflect = { version = "0.20", default-features = false }
+bevy_render = { version = "0.20", default-features = false }
 bevy_shader = { version = "0.20", default-features = false }
 bevy_transform = { version = "0.20", default-features = false }
-bevy_platform = { version = "0.20", default-features = false }
-bevy_light = { version = "0.20", default-features = false }
+bevy_utils = { version = "0.20", default-features = false }
 
-
-bytemuck = "1.24"
 bitflags = "2.10"
+bytemuck = "1.24"
 derive_more = "2.1.1"
 
-tracing = { version = "0.1", default-features = false, optional = true }
 offset-allocator = "0.2.0"
+tracing = { version = "0.1", default-features = false, optional = true }
 
 [dev-dependencies]
-bevy = { version = "0.20", features = [
-    "file_watcher",
-    "embedded_watcher",
-    "asset_processor",
-    "basis-universal",
-    "bevy_dev_tools",
-    "render_dev_tools",
-] }
-rand = "0.10.0"
+bevy = { version = "0.20", features = ["file_watcher", "embedded_watcher", "asset_processor", "basis-universal", "bevy_dev_tools", "render_dev_tools"] }
 bevy-inspector-egui = "0.38"
 image = { version = "0.25", default-features = false, features = ["png"] }
 nv-flip = "0.1"
+rand = "0.10.0"
 
 # Set max log levels. This helps avoid unwanted low-severity log spam, which can affect performance.
-log = { version = "0.4", features = [
-    "max_level_debug",
-    "release_max_level_warn",
-] }
-tracing = { version = "0.1", features = [
-    "max_level_debug",
-    "release_max_level_warn",
-] }
+log = { version = "0.4", features = ["max_level_debug", "release_max_level_warn"] }
+tracing = { version = "0.1", features = ["max_level_debug", "release_max_level_warn"] }
 
 # Idiomatic Bevy code often triggers these lints, and the CI workflow treats them as errors.
 # In some cases they may still signal poor code quality however, so consider commenting out these lines.
