@@ -1,7 +1,7 @@
 //! Manages the allocation of GPU instance indices for entities.
 //!
-//! Provides [`InstanceAllocator`], a trait for mapping entities to contiguous
-//! GPU buffer ranges. The default backend, [`PagedAllocator`], handles fragmentation and
+//! Provides [`InstanceAllocator`](core::InstanceAllocator), a trait for mapping entities to contiguous
+//! GPU buffer ranges. The default backend, [`PagedAllocator`](paged_allocator::PagedAllocator), handles fragmentation and
 //! dynamic growth using multiple fixed-size pages and O(1) offset allocation by wrapping [`offset_allocator`].
 
 pub mod backend;
