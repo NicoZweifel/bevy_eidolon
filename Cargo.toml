@@ -49,7 +49,7 @@ tracing = { version = "0.1", default-features = false, optional = true }
 bevy = { version = "0.20", features = ["file_watcher", "embedded_watcher", "asset_processor", "basis-universal", "bevy_dev_tools", "render_dev_tools"] }
 bevy-inspector-egui = "0.38"
 image = { version = "0.25", default-features = false, features = ["png"] }
-nv-flip = "0.1"
+nv-flip = "0.2"
 rand = "0.10.0"
 
 # Set max log levels. This helps avoid unwanted low-severity log spam, which can affect performance.
