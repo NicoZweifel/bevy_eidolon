@@ -355,8 +355,8 @@ fn assert_snapshot(config: &SnapshotConfig, actual: &RgbImage) {
     let expected_flip = nv_flip::FlipImageRgb8::with_data(w, h, expected.as_raw());
     let actual_flip = nv_flip::FlipImageRgb8::with_data(w, h, actual.as_raw());
     let error_map = nv_flip::flip(
-        expected_flip,
-        actual_flip,
+        &expected_flip,
+        &actual_flip,
         nv_flip::DEFAULT_PIXELS_PER_DEGREE,
     );
     let mut pool = nv_flip::FlipPool::from_image(&error_map);
