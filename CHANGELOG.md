@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1](https://github.com/NicoZweifel/bevy_eidolon/compare/v0.6.0...v0.6.1) - 2026-12-24
+
+### Fixed
+
+- harden ci, snapshots, renovate min age ([#30](https://github.com/NicoZweifel/bevy_eidolon/pull/30))
+
+### Other
+
+- fix ci warnings / dprint ([#32](https://github.com/NicoZweifel/bevy_eidolon/pull/32))
+
 ## [0.6.0](https://github.com/NicoZweifel/bevy_eidolon/compare/v0.5.1...v0.6.0) - 2026-12-10
 
 ### Added
